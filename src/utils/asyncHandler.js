@@ -1,5 +1,5 @@
 const asyncHandler = (requestHanlder)=>{
-    (req, res, next)=>{
+    return (req, res, next)=>{
         Promise.resolve(requestHanlder)
         .catch((err)=>next(err));
     }
