@@ -14,9 +14,15 @@ app.use(express.urlencoded({extended: true, limit: "16kb"}));
 app.use(express.static("public"));
 app.use(cookieParser());
 
+app.get("/", (_req, res) => {
+    res.status(200).json({ success: true, message: "API is running" });
+});
+
 //routes
 
 import userRouter from "./routes/user.routes.js";
 
 //routes declaration
 app.use("/api/v1/users", userRouter);
+
+export default app;
